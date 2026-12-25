@@ -1,0 +1,7 @@
+{
+  "name": "Decision per experiment",
+  "description": "Verdicts from the written rules: SRM, then guardrails, then novelty, then the primary metric.",
+  "display": "table",
+  "sql": "select experiment_id as \"Experiment\", name as \"Change\", verdict as \"Verdict\", reason as \"Why\",\n       round((primary_rel_lift * 100)::numeric, 2) as \"Primary lift %\", round(primary_p_value::numeric, 4) as \"p-value\"\nfrom marts.decisions\norder by experiment_id",
+  "visualization_settings": {}
+}

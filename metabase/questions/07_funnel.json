@@ -1,0 +1,15 @@
+{
+  "name": "EXP-01 activation funnel by arm",
+  "description": "Share of signups reaching each step within 14 days.",
+  "display": "bar",
+  "sql": "select step_order || '. ' || step as \"Step\", variant as \"Arm\", round((share_of_signups * 100)::numeric, 2) as \"Share of signups %\"\nfrom marts.activation_funnel\nwhere experiment_id = 'EXP-01'\norder by step_order, variant",
+  "visualization_settings": {
+    "graph.dimensions": [
+      "Step",
+      "Arm"
+    ],
+    "graph.metrics": [
+      "Share of signups %"
+    ]
+  }
+}

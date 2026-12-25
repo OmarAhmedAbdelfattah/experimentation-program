@@ -1,0 +1,76 @@
+{
+  "name": "Experiment review",
+  "description": "Five 2026 product experiments: decisions, lifts, SRM, novelty, peeking, CUPED, guardrails and power.",
+  "cards": [
+    {
+      "card": "Decision per experiment",
+      "row": 0,
+      "col": 0,
+      "size_x": 24,
+      "size_y": 5
+    },
+    {
+      "card": "Primary metric lift with 95% CI",
+      "row": 5,
+      "col": 0,
+      "size_x": 24,
+      "size_y": 6
+    },
+    {
+      "card": "Treatment share of users (SRM check)",
+      "row": 11,
+      "col": 0,
+      "size_x": 12,
+      "size_y": 6
+    },
+    {
+      "card": "EXP-03 treatment share by day",
+      "row": 11,
+      "col": 12,
+      "size_x": 12,
+      "size_y": 6
+    },
+    {
+      "card": "EXP-05 cumulative p-value by day",
+      "row": 17,
+      "col": 0,
+      "size_x": 12,
+      "size_y": 6
+    },
+    {
+      "card": "EXP-04 sessions lift by week since assignment",
+      "row": 17,
+      "col": 12,
+      "size_x": 12,
+      "size_y": 6
+    },
+    {
+      "card": "EXP-01 activation funnel by arm",
+      "row": 23,
+      "col": 0,
+      "size_x": 12,
+      "size_y": 6
+    },
+    {
+      "card": "CUPED: confidence-interval width, raw vs adjusted",
+      "row": 23,
+      "col": 12,
+      "size_x": 12,
+      "size_y": 6
+    },
+    {
+      "card": "Guardrails: crash and unsubscribe rates",
+      "row": 29,
+      "col": 0,
+      "size_x": 12,
+      "size_y": 6
+    },
+    {
+      "card": "Power plan vs actual traffic",
+      "row": 29,
+      "col": 12,
+      "size_x": 12,
+      "size_y": 6
+    }
+  ]
+}

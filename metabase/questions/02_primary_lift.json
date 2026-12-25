@@ -1,0 +1,7 @@
+{
+  "name": "Primary metric lift with 95% CI",
+  "description": "Raw and CUPED-adjusted absolute lift on each experiment's primary metric.",
+  "display": "table",
+  "sql": "select experiment_id as \"Experiment\", metric as \"Metric\", method as \"Method\",\n       round(control::numeric, 4) as \"Control\", round(treatment::numeric, 4) as \"Treatment\",\n       round(lift::numeric, 4) as \"Lift\", round(ci_low::numeric, 4) as \"CI low\", round(ci_high::numeric, 4) as \"CI high\",\n       round(p_value::numeric, 4) as \"p-value\"\nfrom marts.experiment_results\nwhere metric_role = 'primary'\norder by experiment_id, method desc",
+  "visualization_settings": {}
+}

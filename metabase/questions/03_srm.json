@@ -1,0 +1,17 @@
+{
+  "name": "Treatment share of users (SRM check)",
+  "description": "Planned 50%. EXP-03 is short of treatment users; chi-square p < 0.001.",
+  "display": "bar",
+  "sql": "select experiment_id as \"Experiment\", round((treatment_share * 100)::numeric, 2) as \"Treatment share %\"\nfrom marts.srm_check\norder by experiment_id",
+  "visualization_settings": {
+    "graph.dimensions": [
+      "Experiment"
+    ],
+    "graph.metrics": [
+      "Treatment share %"
+    ],
+    "graph.y_axis.min": 45,
+    "graph.y_axis.max": 52,
+    "graph.y_axis.auto_range": false
+  }
+}

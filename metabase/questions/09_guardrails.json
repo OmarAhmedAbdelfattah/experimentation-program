@@ -1,0 +1,7 @@
+{
+  "name": "Guardrails: crash and unsubscribe rates",
+  "description": "A significant increase blocks a launch.",
+  "display": "table",
+  "sql": "select experiment_id as \"Experiment\", metric as \"Guardrail\", round((control * 100)::numeric, 2) as \"Control %\",\n       round((treatment * 100)::numeric, 2) as \"Treatment %\", round(p_value::numeric, 4) as \"p-value\",\n       case when significant and lift > 0 then 'Breached' else 'OK' end as \"Status\"\nfrom marts.experiment_results\nwhere metric_role = 'guardrail'\norder by experiment_id, metric",
+  "visualization_settings": {}
+}

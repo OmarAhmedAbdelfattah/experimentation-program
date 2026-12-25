@@ -1,0 +1,7 @@
+{
+  "name": "CUPED: confidence-interval width, raw vs adjusted",
+  "description": "Same data, tighter intervals; the multiplier is the equivalent extra traffic.",
+  "display": "table",
+  "sql": "select experiment_id as \"Experiment\", metric as \"Metric\", round((variance_reduction * 100)::numeric, 1) as \"Variance removed %\",\n       round(ci_width_raw::numeric, 4) as \"CI width raw\", round(ci_width_cuped::numeric, 4) as \"CI width CUPED\",\n       round(equivalent_traffic_multiplier::numeric, 2) as \"Traffic multiplier\"\nfrom marts.cuped_comparison\norder by experiment_id, metric",
+  "visualization_settings": {}
+}

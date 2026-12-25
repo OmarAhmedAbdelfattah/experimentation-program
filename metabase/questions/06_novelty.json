@@ -1,0 +1,16 @@
+{
+  "name": "EXP-04 sessions lift by week since assignment",
+  "description": "Novelty: +15% in week 1, indistinguishable from zero by week 4.",
+  "display": "line",
+  "sql": "select week_number as \"Week\", round((rel_lift * 100)::numeric, 2) as \"Lift %\",\n       round((ci_low_rel * 100)::numeric, 2) as \"CI low %\", round((ci_high_rel * 100)::numeric, 2) as \"CI high %\"\nfrom marts.weekly_effect\nwhere experiment_id = 'EXP-04'\norder by week_number",
+  "visualization_settings": {
+    "graph.dimensions": [
+      "Week"
+    ],
+    "graph.metrics": [
+      "Lift %",
+      "CI low %",
+      "CI high %"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Power plan vs actual traffic",
+  "description": "Users per arm needed for the planned minimum detectable effect at 80% power.",
+  "display": "table",
+  "sql": "select experiment_id as \"Experiment\", primary_metric as \"Primary metric\", planned_mde as \"Planned MDE\",\n       required_per_arm as \"Needed per arm\", actual_per_arm as \"Got per arm\", round((achieved_power * 100)::numeric, 1) as \"Power %\",\n       days_needed as \"Days needed\", days_run as \"Days run\"\nfrom marts.power_plan\norder by experiment_id",
+  "visualization_settings": {}
+}

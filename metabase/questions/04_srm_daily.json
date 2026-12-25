@@ -1,0 +1,14 @@
+{
+  "name": "EXP-03 treatment share by day",
+  "description": "The shortfall is every day, which points at a systematic logging bug, not a one-off outage.",
+  "display": "line",
+  "sql": "select day as \"Day\", round(100.0 * sum(users) filter (where variant = 'treatment') / sum(users), 2) as \"Treatment share %\"\nfrom marts.assignment_daily\nwhere experiment_id = 'EXP-03'\ngroup by day\norder by day",
+  "visualization_settings": {
+    "graph.dimensions": [
+      "Day"
+    ],
+    "graph.metrics": [
+      "Treatment share %"
+    ]
+  }
+}

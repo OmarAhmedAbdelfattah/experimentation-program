@@ -1,0 +1,17 @@
+{
+  "name": "EXP-05 cumulative p-value by day",
+  "description": "An A/A test in disguise: a daily peek dips under 0.05 although nothing changed.",
+  "display": "line",
+  "sql": "select day_number as \"Day of test\", round(p_value::numeric, 4) as \"Cumulative p-value\", 0.05 as \"Significance line\"\nfrom marts.cumulative_daily\nwhere experiment_id = 'EXP-05'\norder by day_number",
+  "visualization_settings": {
+    "graph.dimensions": [
+      "Day of test"
+    ],
+    "graph.metrics": [
+      "Cumulative p-value",
+      "Significance line"
+    ],
+    "graph.y_axis.auto_split": false,
+    "graph.y_axis.title_text": "p-value"
+  }
+}
